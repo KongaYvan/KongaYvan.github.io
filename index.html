@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc Yvan Konga — Analyste SOC</title>
+<meta name="description" content="Portfolio cybersécurité de Marc Yvan Konga : analyste SOC junior. Lab SOC GNS3 · FortiGate · Wazuh, détection d'attaques, règle Wazuh personnalisée, outil d'analyse de mails de phishing.">
+<meta property="og:title" content="Marc Yvan Konga — Analyste SOC">
+<meta property="og:description" content="Détection, qualification d'alertes, ingénierie de détection Wazuh. Recherche un stage alterné ou un stage de fin d'études en cybersécurité.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="en/">
+<meta name="theme-color" content="#070b10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Cpath d='M32 10 50 17v14c0 11-7.6 19.6-18 23-10.4-3.4-18-12-18-23V17z' fill='none' stroke='%2334e0a1' stroke-width='4'/%3E%3Cpath d='m24 32 6 6 11-12' fill='none' stroke='%2334e0a1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+
+<!-- icônes -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-ms" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></symbol>
+</svg>
+
+<nav id="nav"><div class="wrap nav-in">
+  <a href="#top" class="logo"><svg viewBox="0 0 64 64"><path d="M32 6 54 14v17c0 13-9 23.5-22 27.5C19 54.5 10 44 10 31V14z" fill="none" stroke="#34e0a1" stroke-width="4"/><path d="m22 32 7 7 13-14" fill="none" stroke="#34e0a1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-weight:700">yvan<span>.konga</span></b></a>
+  <div class="nav-links"><a href="#projets">Projets</a><a href="#attack">MITRE ATT&amp;CK</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a></div>
+  <div class="nav-r"><a class="lang" href="en/" hreflang="en" lang="en" title="English version">EN</a><a class="nav-cta" href="#contact">Me contacter</a></div>
+</div></nav>
+
+<main id="top">
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="status"><i class="pulse"></i>Disponible · stage alterné ou stage de fin d'études 2027</div>
+      <h1>Marc Yvan Konga<br><span class="grad">Analyste SOC</span></h1>
+      <p class="lead">Je détecte, qualifie et documente les menaces. <strong>Stage SOC en banque</strong> (SIEM Wazuh), <strong>10 mois de supervision réseau</strong> chez un opérateur télécom, et un <strong>lab SOC construit de bout en bout</strong> où j'ai rejoué des attaques puis écrit ma propre règle de détection.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projets">Voir les projets<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="assets/CV_Marc_Yvan_Konga.pdf" download><svg><use href="#i-dl"/></svg>Télécharger le CV</a>
+      </div>
+      <div class="meta">
+        <span><svg><use href="#i-pin"/></svg>Île-de-France · mobile partout en France</span>
+        <span><svg><use href="#i-globe"/></svg>Français natif · Anglais courant</span>
+        <span><svg><use href="#i-cal"/></svg>Mastère cybersécurité IEF2I (Bac+5)</span>
+      </div>
+    </div>
+    <div class="term rv" aria-label="Extrait d'alertes du lab SOC">
+      <div class="term-bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><span class="term-title">wazuh — lab-soc · alerts.log</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </header>
+
+  <div class="stats rv">
+    <div class="stat"><b>~<em>100</em></b><span>alertes Wazuh qualifiées par jour en stage SOC</span></div>
+    <div class="stat"><b><em>10</em> mois</b><span>de supervision réseau et sécurité chez un opérateur télécom</span></div>
+    <div class="stat"><b>2 h → <em>10</em> min</b><span>reporting hebdomadaire automatisé en Python</span></div>
+    <div class="stat"><b><em>6</em></b><span>projets cyber documentés et publiés sur GitHub</span></div>
+  </div>
+</div>
+
+<!-- PROJETS -->
+<section id="projets"><div class="wrap">
+  <div class="head rv">
+    <div class="kicker">// 01 — PROJETS</div>
+    <h2>Des attaques rejouées, détectées, expliquées.</h2>
+    <p class="sub">Chaque projet tourne dans un lab isolé et documente toute la démarche : l'attaque, ce que voit le SIEM, la qualification de l'alerte et ce que j'en retiens.</p>
+  </div>
+
+  <article class="feature rv">
+    <div class="feature-top">
+      <div>
+        <div class="badge">★ PROJET PHARE</div>
+        <h3>Lab SOC : GNS3 · FortiGate · Wazuh · Kali</h3>
+        <p>Un réseau d'entreprise segmenté en trois zones (WAN, LAN, DMZ) derrière un pare-feu FortiGate. Le SIEM Wazuh collecte les journaux du pare-feu (syslog) et du serveur exposé (agent). Depuis Kali, j'ai rejoué trois attaques, puis je les ai détectées et qualifiées comme un analyste SOC de niveau 1. L'analyse a révélé un angle mort, que j'ai comblé avec une règle de détection écrite moi-même.</p>
+        <div class="tags"><span class="tag">FortiGate-VM 7.4</span><span class="tag">Wazuh 4.14</span><span class="tag">GNS3</span><span class="tag">Kali Linux</span><span class="tag">nmap</span><span class="tag">hydra</span><span class="tag">syslog</span><span class="tag">wazuh-logtest</span></div>
+      </div>
+      <div class="specs">
+        <div class="spec"><span>Segmentation</span><b>WAN · LAN · DMZ + gestion hors bande</b></div>
+        <div class="spec"><span>Pare-feu</span><b>3 règles, moindre privilège, refus journalisés</b></div>
+        <div class="spec"><span>Sources du SIEM</span><b>FortiGate (syslog) · serveur DMZ (agent) · Wazuh</b></div>
+        <div class="spec"><span>Scénarios</span><b>3 attaques rejouées et analysées</b></div>
+        <div class="spec"><span>Détection</span><b>Règle personnalisée 100100</b></div>
+      </div>
+    </div>
+
+    <div class="arch" data-lb="assets/lab/architecture.svg" data-cap="Architecture du lab : zones, plan d'adressage et règles du pare-feu"><img src="assets/lab/architecture.svg" alt="Schéma d'architecture du lab SOC : zones WAN, LAN, DMZ, FortiGate, Wazuh, Kali" loading="lazy"></div>
+    <p class="cap">Architecture du lab : cliquez pour agrandir</p>
+
+    <div class="scen">
+      <div class="sc">
+        <div class="sc-img" data-lb="assets/lab/scenario1-reconnaissance-nmap-wazuh.png" data-cap="Scénario 1 : le scan nmap détecté dans Wazuh"><img src="assets/lab/scenario1-reconnaissance-nmap-wazuh.png" alt="Alertes Wazuh du scan nmap" loading="lazy"></div>
+        <div class="sc-b">
+          <div class="mitre"><span class="mt">T1595</span></div>
+          <h4>1 · Reconnaissance</h4>
+          <p><code>nmap -sV</code> contre le serveur publié, détecté sur <b>deux sources indépendantes</b>.</p>
+          <ul><li>FortiGate : rafale de connexions refusées (règle 81619)</li><li>Serveur : nginx répond « 400 » aux sondes (31101)</li></ul>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="sc-img" data-lb="assets/lab/scenario2-bruteforce-hydra-wazuh.png" data-cap="Scénario 2 : brute force SSH avec hydra, vu dans Wazuh"><img src="assets/lab/scenario2-bruteforce-hydra-wazuh.png" alt="Alertes Wazuh du brute force SSH" loading="lazy"></div>
+        <div class="sc-b">
+          <div class="mitre"><span class="mt">T1110</span><span class="mt">T1078</span></div>
+          <h4>2 · Brute force SSH → compromission</h4>
+          <p><code>hydra</code> trouve le mot de passe d'un compte de test ; la chronologie reconstruite dans Wazuh montre la compromission complète.</p>
+          <ul><li>Rafale d'échecs (5760 / 5503)</li><li>Connexion réussie depuis Kali (5715), session ouverte (5501)</li></ul>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="sc-img" data-lb="assets/lab/detection-regle-personnalisee-100100.png" data-cap="Scénario 3 : la règle personnalisée 100100 se déclenche (niveau 10)"><img src="assets/lab/detection-regle-personnalisee-100100.png" alt="Alertes de la règle Wazuh personnalisée 100100" loading="lazy"></div>
+        <div class="sc-b">
+          <div class="mitre"><span class="mt ok">BLOQUÉ</span><span class="mt">T1046</span></div>
+          <h4>3 · Tentative d'accès au LAN</h4>
+          <p>Le FortiGate bloque et journalise tout, mais <b>le SIEM ne lève aucune alerte</b> : les tentatives restent sous le seuil des règles par défaut.</p>
+          <ul><li>Angle mort identifié pendant l'analyse</li><li>Comblé par la règle 100100 ↓</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-txt">
+        <div class="kicker">INGÉNIERIE DE DÉTECTION</div>
+        <h4>Bloquer n'est pas détecter : la règle 100100</h4>
+        <p>La règle lève une alerte de niveau 10 dès la première traversée interdite du WAN vers le LAN, au lieu d'attendre un seuil de corrélation.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg><span>Règle parente (81618) trouvée dans le jeu de règles FortiGate de Wazuh, pas devinée</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Filtrage sur la traversée de zones (<code>srcintf</code> / <code>dstintf</code>), car le champ <code>action</code> est réservé</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Validée avec <code>wazuh-logtest</code>, puis confirmée en rejouant l'attaque</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Classée T1046 et non T1210 : une tentative bloquée n'est pas une exploitation</span></li>
+        </ul>
+      </div>
+<pre class="code"><span class="cm">&lt;!-- local_rules.xml --&gt;</span>
+<span class="k">&lt;group</span> <span class="a">name</span>=<span class="s">"fortigate,lab,"</span><span class="k">&gt;</span>
+  <span class="k">&lt;rule</span> <span class="a">id</span>=<span class="s">"100100"</span> <span class="a">level</span>=<span class="s">"10"</span><span class="k">&gt;</span>
+    <span class="k">&lt;if_sid&gt;</span>81618<span class="k">&lt;/if_sid&gt;</span>
+    <span class="cm">&lt;!-- du WAN (port1) vers le LAN (port2) --&gt;</span>
+    <span class="k">&lt;field</span> <span class="a">name</span>=<span class="s">"srcintf"</span><span class="k">&gt;</span>port1<span class="k">&lt;/field&gt;</span>
+    <span class="k">&lt;field</span> <span class="a">name</span>=<span class="s">"dstintf"</span><span class="k">&gt;</span>port2<span class="k">&lt;/field&gt;</span>
+    <span class="k">&lt;description&gt;</span>Lab: tentative d'acces
+      au LAN interne depuis l'exterieur
+      (bloquee par le FortiGate)
+      - $(srcip) vers $(dstip)
+    <span class="k">&lt;/description&gt;</span>
+    <span class="k">&lt;mitre&gt;&lt;id&gt;</span>T1046<span class="k">&lt;/id&gt;&lt;/mitre&gt;</span>
+  <span class="k">&lt;/rule&gt;</span>
+<span class="k">&lt;/group&gt;</span></pre>
+    </div>
+
+    <div class="lessons">
+      <div class="ls"><b>Corréler les sources</b><span>Le même scan apparaît dans le pare-feu et sur le serveur : croiser les deux, c'est le cœur du métier.</span></div>
+      <div class="ls"><b>Méthode de qualification</b><span>Quoi ? Où et quand ? Qui et d'où ? Est-ce normal ? J'ai qualifié 3 alertes avec cette méthode.</span></div>
+      <div class="ls"><b>Des horloges cohérentes</b><span>FortiGate à l'heure du Pacifique, Wazuh en UTC : sans NTP, la corrélation devient fausse.</span></div>
+      <div class="ls"><b>Des ressources limitées</b><span>Pare-feu, SIEM, serveur et attaquant tiennent sur un seul portable de 16 Go, au prix de vrais compromis.</span></div>
+    </div>
+    <div class="feature-foot">
+      <small>Lab fermé, à visée pédagogique · faiblesses introduites volontairement, puis retirées</small>
+      <a class="btn btn-ghost" href="https://github.com/KongaYvan/soc-lab-gns3-wazuh" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Voir le dépôt</a>
+    </div>
+  </article>
+
+  <article class="p2 rv">
+    <div class="p2-txt">
+      <div class="badge" style="color:var(--accent2);background:rgba(34,184,240,.08);border-color:rgba(34,184,240,.25)">NOUVEAU · OUTIL PYTHON</div>
+      <h3>mail-verifier : analyseur de mails suspects</h3>
+      <p>Un outil qui lit un fichier <code>.eml</code> hors ligne, sans ouvrir aucun lien, et explique pourquoi un mail est suspect. Chaque contrôle lève un signal noté par gravité, sans score opaque.</p>
+      <div class="vol">
+        <div class="v"><i>A</i><div><b>Expéditeur</b><span>syntaxe, enregistrement MX, domaine jetable, sosie en punycode</span></div></div>
+        <div class="v"><i>B</i><div><b>Phishing</b><span>SPF, DKIM et DMARC lus dans l'en-tête, Reply-To incohérent, usurpation de marque, liens trompeurs, urgence, pièces jointes</span></div></div>
+        <div class="v"><i>C</i><div><b>Texte rédigé par une IA ?</b><span>indice indicatif fondé sur des heuristiques transparentes</span></div></div>
+      </div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Flask (127.0.0.1)</span><span class="tag">pytest · 40 tests</span><span class="tag">CLI + JSON</span></div>
+      <a class="pc-link" href="https://github.com/KongaYvan/mail-verifier" target="_blank" rel="noopener">Voir le dépôt <svg><use href="#i-arrow"/></svg></a>
+    </div>
+<pre class="out"><span class="i">$ python main.py samples/suspect-paypal.eml --no-dns</span>
+
+VERDICT : <span class="verdict">DANGEREUX</span>  risque 100/100
+<span class="bar">[####################]</span>
+Plusieurs signaux graves : ne pas cliquer,
+ne pas répondre.
+
+— Signaux relevés —
+<span class="x">[X]</span> SPF en échec (fail)
+<span class="x">[X]</span> DMARC en échec
+    <span class="i">usurpation probable du domaine</span>
+<span class="x">[X]</span> Nom affiché « paypal », domaine
+    paypa1-secure.com sans rapport
+<span class="x">[X]</span> Lien « www.paypal.com » pointant
+    vers 203.0.113.44
+<span class="w">[!]</span> Lien vers une adresse IP brute
+<span class="i">[·]</span> Lien non chiffré (http)
+<span class="w">[!]</span> Ton d'urgence / pression</pre>
+  </article>
+
+  <div class="grid">
+    <a class="pc rv" href="https://github.com/KongaYvan/mitm-arp-spoofing-lab" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-net"/></svg></div>
+      <div class="pc-cat">Attaque réseau · lab</div>
+      <h4>MITM par ARP spoofing</h4>
+      <p>J'ai empoisonné le cache ARP pour intercepter le trafic entre deux machines, analysé les communications non chiffrées, puis étudié la détection (réponses ARP anormales) et les contre-mesures.</p>
+      <div class="tags"><span class="tag">Kali</span><span class="tag">Ettercap</span><span class="tag">Wireshark</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="pc rv" href="https://github.com/KongaYvan/bruteforce-dvwa-detection" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-key"/></svg></div>
+      <div class="pc-cat">Application web · lab</div>
+      <h4>Brute force sur DVWA</h4>
+      <p>J'ai simulé une attaque par force brute sur une application volontairement vulnérable, relevé les échecs répétés dans les journaux d'authentification et étudié les parades : limitation du débit, verrouillage de compte, mots de passe robustes.</p>
+      <div class="tags"><span class="tag">Hydra</span><span class="tag">DVWA</span><span class="tag">logs d'auth</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="pc rv" href="https://github.com/KongaYvan/anomaly-detection-isolation-forest" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-chart"/></svg></div>
+      <div class="pc-cat">Détection d'anomalies</div>
+      <h4>Isolation Forest, avec une analyse critique</h4>
+      <p>Une détection non supervisée sur 2 400 transactions. J'ai montré que le modèle isolait surtout les grosses commandes, pas des comportements suspects (85 % des cas viennent des 5 % de montants les plus élevés), et proposé des variables relatives pour corriger ce biais.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="pc rv" href="https://github.com/KongaYvan/rag-local-assistant" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-brain"/></svg></div>
+      <div class="pc-cat">IA locale · confidentialité</div>
+      <h4>Assistant RAG 100 % local</h4>
+      <p>Un moteur de question-réponse sur des documents, sans qu'aucune donnée ne quitte la machine. Je l'ai évalué sur trois critères : le passage attendu est-il retrouvé (recall@k), la source est-elle citée, refuse-t-il de répondre hors du corpus ?</p>
+      <div class="tags"><span class="tag">Ollama</span><span class="tag">sentence-transformers</span><span class="tag">numpy</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="pc rv" href="https://github.com/KongaYvan/Configuration-de-r-seau-" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-server"/></svg></div>
+      <div class="pc-cat">Réseau · services</div>
+      <h4>Réseau d'entreprise sous Marionnet</h4>
+      <p>J'ai configuré les hôtes d'un réseau d'entreprise simulé et ses services : DNS, SSH, DHCP, serveur web et messagerie.</p>
+      <div class="tags"><span class="tag">Marionnet</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">SSH</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="pc rv" href="https://github.com/KongaYvan" target="_blank" rel="noopener" style="background:linear-gradient(160deg,rgba(52,224,161,.08),var(--card));border-color:rgba(52,224,161,.25)">
+      <div class="pc-ico"><svg><use href="#i-gh"/></svg></div>
+      <div class="pc-cat">Tout le code</div>
+      <h4>github.com/KongaYvan</h4>
+      <p>Chaque dépôt documente la démarche, les résultats et les limites. Les projets tournent en lab fermé et ne contiennent ni secret ni donnée réelle.</p>
+      <span class="pc-link">Voir le profil GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+  </div>
+</div></section>
+
+<!-- MITRE -->
+<section id="attack"><div class="wrap">
+  <div class="head rv">
+    <div class="kicker">// 02 — MITRE ATT&amp;CK</div>
+    <h2>Les techniques que j'ai rejouées et étudiées</h2>
+    <p class="sub">Je relie chaque projet aux techniques MITRE ATT&amp;CK, la grille de lecture commune des équipes SOC.</p>
+  </div>
+  <div class="attack rv">
+    <div class="tac"><div class="tac-h">Reconnaissance</div>
+      <div class="tech"><code>T1595</code><b>Active Scanning</b><span>scan nmap · Lab SOC</span></div></div>
+    <div class="tac"><div class="tac-h">Initial Access</div>
+      <div class="tech"><code>T1566</code><b>Phishing</b><span>analyse de mails · mail-verifier</span></div>
+      <div class="tech"><code>T1078</code><b>Valid Accounts</b><span>connexion avec le mot de passe trouvé · Lab SOC</span></div></div>
+    <div class="tac"><div class="tac-h">Credential Access</div>
+      <div class="tech"><code>T1110</code><b>Brute Force</b><span>hydra sur SSH · Lab SOC, DVWA</span></div>
+      <div class="tech"><code>T1557.002</code><b>ARP Cache Poisoning</b><span>Ettercap · MITM</span></div></div>
+    <div class="tac"><div class="tac-h">Discovery</div>
+      <div class="tech"><code>T1046</code><b>Network Service Discovery</b><span>accès LAN bloqué, règle 100100 · Lab SOC</span></div></div>
+    <div class="tac"><div class="tac-h">Collection</div>
+      <div class="tech"><code>T1040</code><b>Network Sniffing</b><span>capture du trafic intercepté · MITM</span></div></div>
+  </div>
+  <p class="legend">Techniques étudiées en lab isolé, à des fins pédagogiques.</p>
+</div></section>
+
+<!-- PARCOURS -->
+<section id="parcours"><div class="wrap">
+  <div class="head rv">
+    <div class="kicker">// 03 — PARCOURS</div>
+    <h2>Du SOC bancaire à la supervision télécom</h2>
+  </div>
+  <div class="two">
+    <div class="tl-list">
+      <div class="job rv">
+        <div class="job-h"><h4>Analyste SOC (stage)</h4><span class="when">03/2024 – 06/2024</span></div>
+        <div class="org">Afriland First Bank · banque, Cameroun</div>
+        <ul>
+          <li>Qualification d'<b>environ 100 alertes par jour</b> dans le SIEM Wazuh, sur un parc de 100 à 500 postes et serveurs</li>
+          <li>Corrélation des événements de sécurité avec l'<b>Active Directory</b></li>
+          <li>Investigation de 10 à 30 cas (incidents et faux positifs) et escalade au tuteur</li>
+          <li>Réconciliation automatisée en Python (pandas) : reporting de <b>2 h à 10 min</b></li>
+        </ul>
+      </div>
+      <div class="job rv">
+        <div class="job-h"><h4>Stagiaire Supervision Réseau et Sécurité</h4><span class="when">08/2024 – 05/2025</span></div>
+        <div class="org">CAMTEL · opérateur télécom national, Cameroun · 10 mois</div>
+        <ul>
+          <li>Supervision de <b>50 à 200 équipements et liens</b> : trafic, incidents, disponibilité</li>
+          <li>Chiffrement des transmissions : configuration, tests et documentation</li>
+          <li>Transmission optique (ROADM / DWDM, analyseur de spectre optique)</li>
+          <li>Reporting hebdomadaire et tableaux de bord pour le chef de service</li>
+        </ul>
+      </div>
+      <div class="job minor rv">
+        <div class="job-h"><h4>Technicien réseau (stage)</h4><span class="when">12/2022 – 01/2023</span></div>
+        <div class="org">Creolink · fournisseur d'accès Internet</div>
+        <ul><li>Installation et configuration de connexions réseau chez <b>9 clients entreprises</b> (TCP/IP, PowerShell)</li></ul>
+      </div>
+      <div class="job minor rv">
+        <div class="job-h"><h4>Développeur web (stages)</h4><span class="when">05/2022 – 11/2022</span></div>
+        <div class="org">IZYTECH · BID Media</div>
+        <ul><li>Sites web en Laravel (PHP), HTML, CSS, JavaScript, MySQL et WordPress</li></ul>
+      </div>
+    </div>
+    <div class="side">
+      <div class="box rv">
+        <h5>Formation</h5>
+        <div class="edu"><b>Mastère Ingénieur systèmes, réseaux et cybersécurité</b><span>Institut F2I (IEF2I) · RNCP niveau 7 (Bac+5)</span><small>10/2026 – 11/2027 · en cours</small></div>
+        <div class="edu"><b>MSc Cybersecurity, M1 validé</b><span>ECE Paris</span><small>09/2025 – 07/2026</small></div>
+        <div class="edu"><b>Licence Informatique</b><span>Université de Yaoundé I</span><small>2020 – 2023</small></div>
+      </div>
+      <div class="box rv">
+        <h5>Certifications</h5>
+        <div class="cert"><span>TryHackMe — SOC Level 1</span><span class="pill wip">en cours</span></div>
+        <div class="cert"><span>TryHackMe — Introductory Networking</span><span class="pill ok">10/2025</span></div>
+        <div class="cert"><span>Tech Away Cyber niv. 3 (Liora)</span><span class="pill ok">03/2026</span></div>
+      </div>
+      <div class="box rv">
+        <h5>Ce que je recherche</h5>
+        <p style="font-size:14.5px;color:var(--muted)">Un <b style="color:var(--text)">stage alterné</b> (3 semaines en entreprise, 1 semaine à l'école), disponible dès maintenant, ou un <b style="color:var(--text)">stage de fin d'études de 6 mois en 2027</b>, en SOC, détection, réponse à incident ou sécurité réseau.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- COMPÉTENCES -->
+<section id="competences"><div class="wrap">
+  <div class="head rv">
+    <div class="kicker">// 04 — COMPÉTENCES</div>
+    <h2>Ma boîte à outils</h2>
+  </div>
+  <div class="skills">
+    <div class="sk rv"><h5><svg><use href="#i-eye"/></svg>SOC et détection</h5><div class="tags"><span class="tag">SIEM Wazuh</span><span class="tag">Analyse de logs</span><span class="tag">Qualification d'alertes</span><span class="tag">Corrélation</span><span class="tag">Règles de détection</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">KQL</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-ms"/></svg>Écosystème Microsoft</h5><div class="tags"><span class="tag">Active Directory</span><span class="tag">Microsoft Entra ID</span><span class="tag">Microsoft Defender</span><span class="tag">EDR</span><span class="tag">Microsoft 365</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-shield"/></svg>Sécurité réseau</h5><div class="tags"><span class="tag">FortiGate</span><span class="tag">Cisco ASA</span><span class="tag">Segmentation / DMZ</span><span class="tag">Wireshark</span><span class="tag">TCP/IP</span><span class="tag">Chiffrement</span><span class="tag">Supervision réseau</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-key"/></svg>Attaques en lab</h5><div class="tags"><span class="tag">Kali Linux</span><span class="tag">nmap</span><span class="tag">Hydra</span><span class="tag">Ettercap</span><span class="tag">DVWA</span><span class="tag">GNS3</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-code"/></svg>Scripts et automatisation</h5><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">pytest</span><span class="tag">Flask</span><span class="tag">PowerShell</span><span class="tag">SQL</span><span class="tag">Git</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-brain"/></svg>En apprentissage</h5><div class="tags"><span class="tag">Sécurité cloud (Azure)</span><span class="tag">IA appliquée au SOC</span><span class="tag">Ollama</span><span class="tag">scikit-learn</span></div></div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact"><div class="wrap">
+  <div class="contact rv">
+    <div class="kicker">// 05 — CONTACT</div>
+    <h2>Vous cherchez un analyste SOC motivé pour votre équipe ?</h2>
+    <p class="sub">Parlons d'un stage alterné ou d'un stage de fin d'études en 2027.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:kongayvan30@gmail.com"><svg><use href="#i-mail"/></svg>M'écrire</a>
+      <a class="btn btn-ghost" href="assets/CV_Marc_Yvan_Konga.pdf" download><svg><use href="#i-dl"/></svg>Télécharger le CV</a>
+    </div>
+    <div class="links">
+      <a href="mailto:kongayvan30@gmail.com"><svg><use href="#i-mail"/></svg>kongayvan30@gmail.com</a>
+      <a href="https://www.linkedin.com/in/yvan-konga-soc" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>linkedin.com/in/yvan-konga-soc</a>
+      <a href="https://github.com/KongaYvan" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>github.com/KongaYvan</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Marc Yvan Konga · Projets réalisés en lab isolé, à des fins pédagogiques</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie"><img alt=""><p></p></div>
+
+<script>window.TERM_LINES=[
+ ['<span class="p">analyste@soc</span>:<span class="c">~</span>$ tail -f alerts.log | grep lab','cmd'],
+ ['<span class="lv l5">[81619]</span> FortiGate : rafale de connexions refusées sur des ports variés','x'],
+ ['<span class="lv l3">[31101]</span> nginx : erreurs 400 (sondes nmap) sur 10.10.10.10','x'],
+ ['<span class="c">→ T1595 Active Scanning · confirmé sur 2 sources</span>','x'],
+ ['<span class="lv l5">[5760]</span> sshd : échecs d\'authentification en rafale','x'],
+ ['<span class="lv l5">[5715]</span> sshd : authentification réussie depuis 192.168.42.20','x'],
+ ['<span class="lv l10">[5501]</span> session interactive ouverte','x'],
+ ['<span class="c">→ T1110 → T1078 · compromission confirmée</span>','x'],
+ ['<span class="lv l10">[100100]</span> règle perso : WAN → LAN bloqué (niv. 10)','x'],
+ ['<span class="c">→ T1046 · angle mort comblé</span> <span class="cursor"></span>','x']
+];</script>
+<script src="assets/main.js"></script>
+</body>
+</html>

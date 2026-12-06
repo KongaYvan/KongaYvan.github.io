@@ -61,7 +61,7 @@
       <div class="meta">
         <span><svg><use href="#i-pin"/></svg>Île-de-France · mobile partout en France</span>
         <span><svg><use href="#i-globe"/></svg>Français natif · Anglais courant</span>
-        <span><svg><use href="#i-cal"/></svg>Mastère cybersécurité IEF2I (Bac+5)</span>
+        <span><svg><use href="#i-cal"/></svg>Bac+5 systèmes, réseaux et cybersécurité · Institut F2I</span>
       </div>
     </div>
     <div class="term rv" aria-label="Extrait d'alertes du lab SOC">
@@ -74,7 +74,7 @@
     <div class="stat"><b>~<em>100</em></b><span>alertes Wazuh qualifiées par jour en stage SOC</span></div>
     <div class="stat"><b><em>10</em> mois</b><span>de supervision réseau et sécurité chez un opérateur télécom</span></div>
     <div class="stat"><b>2 h → <em>10</em> min</b><span>reporting hebdomadaire automatisé en Python</span></div>
-    <div class="stat"><b><em>6</em></b><span>projets cyber documentés et publiés sur GitHub</span></div>
+    <div class="stat"><b><em>9</em></b><span>projets documentés et publiés sur GitHub</span></div>
   </div>
 </div>
 
@@ -148,7 +148,7 @@
           <li><svg><use href="#i-check"/></svg><span>Classée T1046 et non T1210 : une tentative bloquée n'est pas une exploitation</span></li>
         </ul>
       </div>
-<pre class="code"><span class="cm">&lt;!-- local_rules.xml --&gt;</span>
+<pre class="code"><span class="cm">&lt;!-- Logique de la règle 100100 --&gt;</span>
 <span class="k">&lt;group</span> <span class="a">name</span>=<span class="s">"fortigate,lab,"</span><span class="k">&gt;</span>
   <span class="k">&lt;rule</span> <span class="a">id</span>=<span class="s">"100100"</span> <span class="a">level</span>=<span class="s">"10"</span><span class="k">&gt;</span>
     <span class="k">&lt;if_sid&gt;</span>81618<span class="k">&lt;/if_sid&gt;</span>
@@ -173,7 +173,7 @@
     </div>
     <div class="feature-foot">
       <small>Lab fermé, à visée pédagogique · faiblesses introduites volontairement, puis retirées</small>
-      <a class="btn btn-ghost" href="https://github.com/KongaYvan/soc-lab-gns3-wazuh" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Voir le dépôt</a>
+      <a class="btn btn-ghost" href="https://github.com/KongaYvan/soc-lab-gns3-wazuh" target="_blank" rel="noopener" aria-label="Voir le dépôt soc-lab-gns3-wazuh"><svg><use href="#i-gh"/></svg>Voir le dépôt</a>
     </div>
   </article>
 
@@ -181,14 +181,14 @@
     <div class="p2-txt">
       <div class="badge" style="color:var(--accent2);background:rgba(34,184,240,.08);border-color:rgba(34,184,240,.25)">NOUVEAU · OUTIL PYTHON</div>
       <h3>mail-verifier : analyseur de mails suspects</h3>
-      <p>Un outil qui lit un fichier <code>.eml</code> hors ligne, sans ouvrir aucun lien, et explique pourquoi un mail est suspect. Chaque contrôle lève un signal noté par gravité, sans score opaque.</p>
+      <p>Un outil qui lit un fichier <code>.eml</code> hors ligne, sans ouvrir aucun lien (seule une requête DNS facultative vérifie le domaine de l'expéditeur), et explique pourquoi un mail est suspect. Chaque contrôle lève un signal noté par gravité, sans score opaque.</p>
       <div class="vol">
         <div class="v"><i>A</i><div><b>Expéditeur</b><span>syntaxe, enregistrement MX, domaine jetable, sosie en punycode</span></div></div>
         <div class="v"><i>B</i><div><b>Phishing</b><span>SPF, DKIM et DMARC lus dans l'en-tête, Reply-To incohérent, usurpation de marque, liens trompeurs, urgence, pièces jointes</span></div></div>
         <div class="v"><i>C</i><div><b>Texte rédigé par une IA ?</b><span>indice indicatif fondé sur des heuristiques transparentes</span></div></div>
       </div>
       <div class="tags"><span class="tag">Python</span><span class="tag">Flask (127.0.0.1)</span><span class="tag">pytest · 40 tests</span><span class="tag">CLI + JSON</span></div>
-      <a class="pc-link" href="https://github.com/KongaYvan/mail-verifier" target="_blank" rel="noopener">Voir le dépôt <svg><use href="#i-arrow"/></svg></a>
+      <a class="pc-link" href="https://github.com/KongaYvan/mail-verifier" target="_blank" rel="noopener" aria-label="Voir le dépôt mail-verifier">Voir le dépôt <svg><use href="#i-arrow"/></svg></a>
     </div>
 <pre class="out"><span class="i">$ python main.py samples/suspect-paypal.eml --no-dns</span>
 
@@ -211,6 +211,30 @@ ne pas répondre.
   </article>
 
   <div class="grid">
+    <a class="pc rv" href="https://github.com/KongaYvan/active-directory-helios" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-ms"/></svg></div>
+      <div class="pc-cat">Active Directory · formation</div>
+      <h4>Projet Helios : Active Directory en PowerShell</h4>
+      <p>Intégration d'une PME de 24 salariés au domaine : comptes importés depuis un CSV, délégation limitée à une OU avec dsacls et testée avec des refus attendus, deux GPO (ordinateur et utilisateur), partage réservé selon AGDLP et NTFS.</p>
+      <div class="tags"><span class="tag">Windows Server 2022</span><span class="tag">PowerShell</span><span class="tag">GPO</span><span class="tag">AGDLP</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="pc rv" href="https://github.com/KongaYvan/code-audit" target="_blank" rel="noopener">
+      <div class="pc-ico"><svg><use href="#i-code"/></svg></div>
+      <div class="pc-cat">Sécurité applicative · outil Python</div>
+      <h4>code-audit : analyseur de code (SAST)</h4>
+      <p>Repère les secrets en dur et les appels dangereux du code Python (analyse AST), avec un verdict et une sortie JSON. Outil d'apprentissage, comparé honnêtement à Bandit.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">AST</span><span class="tag">pytest</span></div>
+      <span class="pc-link">GitHub <svg><use href="#i-arrow"/></svg></span>
+    </a>
+    <div class="pc rv">
+      <div class="pc-ico"><svg><use href="#i-eye"/></svg></div>
+      <div class="pc-cat">Lab SOC · projet de cours (02/2026)</div>
+      <h4>Mini SOC avec Splunk et Fail2Ban</h4>
+      <p>Collecte de auth.log et de fail2ban.log dans Splunk Enterprise, brute force SSH avec Hydra, recherches SPL (rex, stats count by src_ip), bannissement automatique de l'IP par Fail2Ban et tableau de bord Splunk.</p>
+      <div class="tags"><span class="tag">Splunk</span><span class="tag">SPL</span><span class="tag">Fail2Ban</span><span class="tag">Hydra</span></div>
+      <span class="pc-link" style="color:var(--dim)">Projet de cours, sans dépôt public</span>
+    </div>
     <a class="pc rv" href="https://github.com/KongaYvan/mitm-arp-spoofing-lab" target="_blank" rel="noopener">
       <div class="pc-ico"><svg><use href="#i-net"/></svg></div>
       <div class="pc-cat">Attaque réseau · lab</div>
@@ -327,15 +351,15 @@ ne pas répondre.
     <div class="side">
       <div class="box rv">
         <h5>Formation</h5>
-        <div class="edu"><b>Mastère Ingénieur systèmes, réseaux et cybersécurité</b><span>Institut F2I (IEF2I) · RNCP niveau 7 (Bac+5)</span><small>10/2026 – 11/2027 · en cours</small></div>
+        <div class="edu"><b>Bac+5 Ingénierie des systèmes, réseaux et cybersécurité</b><span>Institut F2I (IEF2I) · titre RNCP niveau 7</span><small>10/2026 – 11/2027 · en cours</small></div>
         <div class="edu"><b>MSc Cybersecurity, M1 validé</b><span>ECE Paris</span><small>09/2025 – 07/2026</small></div>
         <div class="edu"><b>Licence Informatique</b><span>Université de Yaoundé I</span><small>2020 – 2023</small></div>
       </div>
       <div class="box rv">
         <h5>Certifications</h5>
-        <div class="cert"><span>TryHackMe — SOC Level 1</span><span class="pill wip">en cours</span></div>
         <div class="cert"><span>TryHackMe — Introductory Networking</span><span class="pill ok">10/2025</span></div>
         <div class="cert"><span>Tech Away Cyber niv. 3 (Liora)</span><span class="pill ok">03/2026</span></div>
+        <div class="cert"><span>TryHackMe — SOC Level 1</span><span class="pill wip">en cours</span></div>
       </div>
       <div class="box rv">
         <h5>Ce que je recherche</h5>
@@ -352,12 +376,12 @@ ne pas répondre.
     <h2>Ma boîte à outils</h2>
   </div>
   <div class="skills">
-    <div class="sk rv"><h5><svg><use href="#i-eye"/></svg>SOC et détection</h5><div class="tags"><span class="tag">SIEM Wazuh</span><span class="tag">Analyse de logs</span><span class="tag">Qualification d'alertes</span><span class="tag">Corrélation</span><span class="tag">Règles de détection</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">KQL</span></div></div>
-    <div class="sk rv"><h5><svg><use href="#i-ms"/></svg>Écosystème Microsoft</h5><div class="tags"><span class="tag">Active Directory</span><span class="tag">Microsoft Entra ID</span><span class="tag">Microsoft Defender</span><span class="tag">EDR</span><span class="tag">Microsoft 365</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-eye"/></svg>SOC et détection</h5><div class="tags"><span class="tag">SIEM Wazuh</span><span class="tag">Analyse de logs</span><span class="tag">Qualification d'alertes</span><span class="tag">Corrélation</span><span class="tag">Règles de détection</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">KQL</span><span class="tag">Splunk (SPL)</span><span class="tag">Fail2Ban</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-ms"/></svg>Écosystème Microsoft</h5><div class="tags"><span class="tag">Active Directory</span><span class="tag">Microsoft Entra ID</span><span class="tag">Microsoft Defender</span><span class="tag">EDR</span><span class="tag">Microsoft 365</span><span class="tag">Windows Server</span><span class="tag">GPO</span></div></div>
     <div class="sk rv"><h5><svg><use href="#i-shield"/></svg>Sécurité réseau</h5><div class="tags"><span class="tag">FortiGate</span><span class="tag">Cisco ASA</span><span class="tag">Segmentation / DMZ</span><span class="tag">Wireshark</span><span class="tag">TCP/IP</span><span class="tag">Chiffrement</span><span class="tag">Supervision réseau</span></div></div>
     <div class="sk rv"><h5><svg><use href="#i-key"/></svg>Attaques en lab</h5><div class="tags"><span class="tag">Kali Linux</span><span class="tag">nmap</span><span class="tag">Hydra</span><span class="tag">Ettercap</span><span class="tag">DVWA</span><span class="tag">GNS3</span></div></div>
-    <div class="sk rv"><h5><svg><use href="#i-code"/></svg>Scripts et automatisation</h5><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">pytest</span><span class="tag">Flask</span><span class="tag">PowerShell</span><span class="tag">SQL</span><span class="tag">Git</span></div></div>
-    <div class="sk rv"><h5><svg><use href="#i-brain"/></svg>En apprentissage</h5><div class="tags"><span class="tag">Sécurité cloud (Azure)</span><span class="tag">IA appliquée au SOC</span><span class="tag">Ollama</span><span class="tag">scikit-learn</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-code"/></svg>Scripts et automatisation</h5><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">pytest</span><span class="tag">Flask</span><span class="tag">PowerShell</span><span class="tag">SQL</span><span class="tag">Git</span><span class="tag">Ollama</span><span class="tag">scikit-learn</span></div></div>
+    <div class="sk rv"><h5><svg><use href="#i-brain"/></svg>En apprentissage</h5><div class="tags"><span class="tag">Sécurité cloud (Azure)</span><span class="tag">IA appliquée au SOC</span></div></div>
   </div>
 </div></section>
 
@@ -380,7 +404,7 @@ ne pas répondre.
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Marc Yvan Konga · Projets réalisés en lab isolé, à des fins pédagogiques</div></footer>
+<footer><div class="wrap">© 2026 Marc Yvan Konga · Projets réalisés en lab isolé, à des fins pédagogiques · Mis à jour en novembre 2026</div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie"><img alt=""><p></p></div>
 
